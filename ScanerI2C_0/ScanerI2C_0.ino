@@ -6,7 +6,8 @@
 #include <Wire.h>
 
 void setup() {
-  Wire.begin(5, 6); // SDA, SCL
+  //Wire.begin(5, 6); // SDA, SCL - version super mini inner display
+  Wire.begin(8, 9); // SDA, SCL - version super mini external display
   Serial.begin(115200);
   Serial.println("I2C Scanner");
 }

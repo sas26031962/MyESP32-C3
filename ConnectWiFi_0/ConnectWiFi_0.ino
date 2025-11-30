@@ -13,7 +13,8 @@ void setup() {
   WiFi.begin(ssid, password);
   Serial.print("Connecting to WiFi");
   
-  while (WiFi.status() != WL_CONNECTED) {
+  while (WiFi.status() != WL_CONNECTED) 
+  {
     delay(500);
     Serial.print(".");
     digitalWrite(LED_PIN, !digitalRead(LED_PIN)); // Мигание при подключении
