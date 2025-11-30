@@ -7,6 +7,8 @@
 #define OLED_RESET    -1  // Reset pin (-1 if sharing reset pin)
 #define I2C_ADDRESS 0x3C // I2C address (обычно 0x3C или 0x3D)
 #define INITIAL_X_SHIFT 28 // Начальный сдвиг данных на экране
+#define RECT_WIDTH 44     // Ширина области
+#define RECT_HEIGHT 8     // Высота области
 #define TEXT_SIZE 2
 
 // Создание объекта дисплея
@@ -40,7 +42,7 @@ void setup()
   // Вывод приветственного сообщения
   display.setCursor(INITIAL_X_SHIFT, 0);
   //display.drawPixel(INITIAL_X_SHIFT, 0, 1);
-  display.drawRect(INITIAL_X_SHIFT, 0, 44, 8, 1);//44 = правая граница области
+  display.drawRect(INITIAL_X_SHIFT, 0, RECT_WIDTH, RECT_HEIGHT, 1);//44 = правая граница области
   //display.println("0123456");//text size 1
   //display.println("       ");//text size 2
   //display.println("123");//text size 2
