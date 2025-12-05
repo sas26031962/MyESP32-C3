@@ -14,9 +14,17 @@
 // Создание объекта дисплея
 Adafruit_SSD1306 display(SCREEN_WIDTH, SCREEN_HEIGHT, &Wire, OLED_RESET);
 
+long Current = 0;
+long Previous = 0;
+int Counter = 0;
+String str = "       Running string: counter=1234567890      ";
+
 void setup() 
 {
   Serial.begin(115200);
+
+  Current = millis();
+  Previous = Current;
   
   // Инициализация I2C
   Wire.begin(5, 6); // SDA, SCL (GPIO5, GPIO6)
@@ -41,8 +49,8 @@ void setup()
   
   // Вывод приветственного сообщения
   display.setCursor(INITIAL_X_SHIFT, 0);
-  //display.drawPixel(INITIAL_X_SHIFT, 0, 1);
-  display.drawRect(INITIAL_X_SHIFT, 0, RECT_WIDTH, RECT_HEIGHT, 1);//44 = правая граница области
+  display.drawPixel(INITIAL_X_SHIFT, 0, 1);
+  //display.drawRect(INITIAL_X_SHIFT, 0, RECT_WIDTH, RECT_HEIGHT, 1);//44 = правая граница области
   //display.println("0123456");//text size 1
   //display.println("       ");//text size 2
   //display.println("123");//text size 2
@@ -54,19 +62,18 @@ void setup()
 
 void loop() 
 {
-  /*
-  String s = "T=";
-  s = s += String(millis() / 1000);
-  s = s += " s"; 
+  Current = millis();
+  if(Current - Previous > 300)
+  {
+    Previous = Current;
+    //---
+    Counter++;
+    if(Counter > str.length() - 7) Counter = 0;
 
-  display.clearDisplay();
-  
-  // Отображение времени работы
-  display.setCursor(INITIAL_X_SHIFT, 0);
-  display.setTextSize(TEXT_SIZE);
-  display.println(s);
-
-  display.display();
-  delay(100);
-  */
+    display.clearDisplay();
+    display.setCursor(INITIAL_X_SHIFT, 0);
+    display.println(str.substring(Counter, Counter + 7));
+    display.display();
+  //---
+  }
 }//End of void loop() 
