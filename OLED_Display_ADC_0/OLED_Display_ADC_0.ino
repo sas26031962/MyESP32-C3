@@ -19,7 +19,7 @@ const int adcPin = 1; // GPIO1 - единственный аналоговый �
 long Current = 0;
 long Previous = 0;
 int Counter = 0;
-String str0 = "       Running string: Voltage=";
+String str0 = "      Voltage=";
 String str;
 
 void setup() 
